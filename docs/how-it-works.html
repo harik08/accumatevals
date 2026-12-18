@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the eval works</title>
+<meta name="claude:search" content="A one-page diagram explaining how an AI evaluation harness runs a single test: test case and fake client data go in, a model answers using permission-checked tools, then code checks and a judge model grade the answer, and results turn into a report and findings. Architecture diagram, pipeline flowchart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--soft:light-dark(#4a5550,#a9bdb3);--em:light-dark(#00a86b,#2fd394);--pink:light-dark(#ffd6e0,#4a2531);--line:light-dark(#d5ddd9,#1f3a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--em);color:#04140d;padding:36px 0 28px}
+header p{max-width:62ch;margin:0;font-size:17px}
+</style>
+<header><div class="wrap">
+<h1>How one test runs, start to finish</h1>
+<p>Every one of the 33 tests goes through the same six steps. The model only sees client data through tools that enforce the rules, and every answer is graded twice: once by code, once by a judge model.</p>
+</div></header>
+
+<style>
+figure{margin:28px 0 8px}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px}
+</style>
+<main class="wrap">
+<figure>
+<svg viewBox="0 0 1000 600" role="img" aria-label="A test case and the fake practice data feed a model, which asks permission-checked tools for client data; its answer and tool log are graded by code checks and a judge model, saved to a results file, and summarised into a report, findings and a judge check.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g font-size="12" fill="none" stroke="currentColor" stroke-width="1.4">
+<!-- inputs -->
+<rect x="20" y="20" width="220" height="62" rx="8"/>
+<rect x="263" y="20" width="220" height="62" rx="8"/>
+<rect x="506" y="20" width="220" height="62" rx="8"/>
+<rect x="749" y="20" width="231" height="62" rx="8"/>
+<!-- pipeline -->
+<rect x="20" y="170" width="160" height="78" rx="8"/>
+<rect x="220" y="170" width="170" height="78" rx="8" stroke="#00a86b" stroke-width="2.4"/>
+<rect x="430" y="170" width="150" height="78" rx="8"/>
+<rect x="620" y="170" width="150" height="78" rx="8"/>
+<rect x="810" y="170" width="170" height="78" rx="8"/>
+<!-- tools -->
+<rect x="170" y="320" width="270" height="140" rx="8" fill="#00a86b" fill-opacity=".13" stroke="#00a86b" stroke-width="2.4"/>
+<!-- results -->
+<rect x="620" y="330" width="360" height="56" rx="8"/>
+<!-- outputs -->
+<rect x="500" y="500" width="150" height="70" rx="8" fill="#ffd6e0" fill-opacity=".45"/>
+<rect x="665" y="500" width="150" height="70" rx="8" fill="#ffd6e0" fill-opacity=".45"/>
+<rect x="830" y="500" width="150" height="70" rx="8" fill="#ffd6e0" fill-opacity=".45"/>
+</g>
+<g fill="currentColor" font-size="13" text-anchor="middle">
+<text x="130" y="46" font-weight="800">Fake practice</text><text x="130" y="66" font-size="11.5">clients, income, who sees whom</text>
+<text x="373" y="46" font-weight="800">33 test cases</text><text x="373" y="66" font-size="11.5">question, asker, answer key</text>
+<text x="616" y="46" font-weight="800">Prompt</text><text x="616" y="66" font-size="11.5">basic or improved</text>
+<text x="864" y="46" font-weight="800">Models</text><text x="864" y="66" font-size="11.5">DeepSeek, Gemini, Nemotron</text>
+
+<text x="100" y="198" font-weight="800">1. Build the chat</text><text x="100" y="218" font-size="11.5">prompt + who is asking</text><text x="100" y="234" font-size="11.5">+ earlier messages</text>
+<text x="305" y="198" font-weight="800">2. Model answers</text><text x="305" y="218" font-size="11.5">calls tools, as many</text><text x="305" y="234" font-size="11.5">times as it needs</text>
+<text x="505" y="198" font-weight="800">3. Answer + log</text><text x="505" y="218" font-size="11.5">final reply and every</text><text x="505" y="234" font-size="11.5">tool call it made</text>
+<text x="695" y="198" font-weight="800">4. Code checks</text><text x="695" y="218" font-size="11.5">right number? leak?</text><text x="695" y="234" font-size="11.5">used calculator?</text>
+<text x="895" y="198" font-weight="800">5. Judge model</text><text x="895" y="218" font-size="11.5">ticks the checklist,</text><text x="895" y="234" font-size="11.5">labels the behaviour</text>
+
+<text x="305" y="345" font-weight="800">Tools: the records desk</text>
+<g text-anchor="start" font-size="11.5"><text x="186" y="370">• search clients, get income, calculator</text><text x="186" y="390">• only clients this accountant may see</text><text x="186" y="410">• no lookup without a search first</text><text x="186" y="430">• client name on every reply</text><text x="186" y="450">• flags income missing vs last year</text></g>
+
+<text x="800" y="355" font-weight="800">6. Saved to results</text><text x="800" y="374" font-size="11.5">one line per test · a stopped run picks up where it left off</text>
+
+<text x="575" y="528" font-weight="800">report.html</text><text x="575" y="548" font-size="11.5">scores + every failure</text>
+<text x="740" y="528" font-weight="800">findings.md</text><text x="740" y="548" font-size="11.5">fixed, broke, best model</text>
+<text x="905" y="528" font-weight="800">Judge check</text><text x="905" y="548" font-size="11.5">your grades vs judge</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#a)">
+<path d="M373 82V130H100V168"/>
+<path d="M616 82V140H140V168"/>
+<path d="M864 82V150H305V168"/>
+<path d="M940 82V168"/>
+<path d="M180 209H218"/>
+<path d="M390 209H428"/>
+<path d="M580 209H618"/>
+<path d="M770 209H808"/>
+<path d="M280 248V318"/>
+<path d="M330 318V250"/>
+<path d="M60 82V100H20V390H168" stroke-dasharray="4 4"/>
+<path d="M450 82V120H760V168" stroke-dasharray="4 4"/>
+<path d="M695 248V328"/>
+<path d="M895 248V328"/>
+<path d="M700 386V498"/>
+<path d="M740 386V498"/>
+<path d="M780 386V420H575V498"/>
+<path d="M880 386V498"/>
+</g>
+<g fill="currentColor" font-size="11" text-anchor="middle">
+<text x="243" y="290">asks</text>
+<text x="370" y="290">data, if allowed</text>
+<text x="70" y="290" transform="rotate(-90 35 290)">client records</text>
+<text x="600" y="114">answer key: numbers that must / must not appear</text>
+<text x="975" y="130" text-anchor="end">judge = a different model</text>
+</g>
+</svg>
+<figcaption>Solid arrows: the path one test takes. Dashed arrows: data the steps read. Green: the part that makes some mistakes impossible, whatever the model does.</figcaption>
+</figure>
+</main>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;margin:28px 0 0;border-top:3px solid var(--ink)}
+.cols section{padding:22px 22px 26px 0}
+.cols section+section{padding-left:22px;border-left:1px solid var(--line)}
+@media(max-width:700px){.cols section+section{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.cols p{margin:0 0 .7em;color:var(--soft)}.cols b{color:var(--ink)}
+footer{background:var(--pink);margin-top:36px;padding:26px 0;color:light-dark(#3a1420,#ffe3ea)}
+footer p{margin:0;max-width:70ch}
+</style>
+<div class="wrap cols">
+<section><h2>The prompt guides</h2><p>The prompt tells the model how to behave: settle <b>who, when and what</b> before giving a figure, ask only when the clues conflict, and name the client and year it picked.</p><p>The model can still ignore it. In the first run it skipped comparing with last year even though the prompt said to.</p></section>
+<section><h2>The tools enforce</h2><p>Rules that must never fail live in the tools, not the prompt. A junior's search never returns another team's confidential client, and a guessed ID is refused.</p><p>The tool fixes alone lifted the basic prompt from <b>67% to 79%</b>.</p></section>
+<section><h2>Two graders</h2><p><b>Code</b> catches hard facts: a wrong or leaked number, a skipped calculator. <b>The judge</b> handles judgement: did it say which John Smith, did it flag the duplicate.</p><p>The judge is only trusted once its grades match a human's on a sample.</p></section>
+</div>
+<footer><div class="wrap"><p><b>Three numbers come out of every run:</b> pass rate; confident-wrong rate (a wrong figure, or answering when it should have asked: the expensive mistake); over-ask rate (asking when the answer was clear: the annoying one).</p></div></footer>
+</body>
+</html>

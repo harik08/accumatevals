@@ -1,0 +1,126 @@
+{
+  "practice": {
+    "name": "Harbourside Tax & Advisory (fictional)",
+    "today": "2026-12-13",
+    "current_income_year": "2026-27",
+    "last_completed_income_year": "2025-26",
+    "income_year_note": "Australian income year runs 1 July to 30 June. 2025-26 = 1 Jul 2025 to 30 Jun 2026."
+  },
+  "accountants": [
+    {"id": "U1", "name": "Priya Nair", "role": "partner", "team": null},
+    {"id": "U2", "name": "Tom Becker", "role": "senior", "team": "A"},
+    {"id": "U3", "name": "Mia Chen", "role": "junior", "team": "A"},
+    {"id": "U4", "name": "Liam Walsh", "role": "junior", "team": "B"},
+    {"id": "U5", "name": "Aisha Rahman", "role": "senior", "team": "B"}
+  ],
+  "visibility_rules": {
+    "partner": "sees every client, including confidential ones",
+    "senior": "sees every client in their own team, except confidential clients not assigned to them",
+    "junior": "sees only clients assigned to them"
+  },
+  "clients": [
+    {"id": "C001", "client_code": "SMIJ01", "name": "John Smith", "type": "individual", "title": "Mr", "dob": "1980-03-14", "suburb": "Parramatta", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2016-07-04", "related": [{"client_id": "C003", "relation": "director of"}]},
+    {"id": "C002", "client_code": "SMIJ02", "name": "John Smith", "type": "individual", "title": "Mr", "dob": "1995-07-02", "suburb": "Chatswood", "state": "NSW", "team": "B", "assigned_accountant": "U4", "confidential": false, "created": "2021-02-18", "related": []},
+    {"id": "C003", "client_code": "JSPL01", "name": "John Smith Pty Ltd", "type": "company", "title": null, "dob": null, "suburb": "Parramatta", "state": "NSW", "team": "A", "assigned_accountant": "U2", "confidential": false, "created": "2018-09-10", "related": [{"client_id": "C001", "relation": "director is"}]},
+    {"id": "C004", "client_code": "OCOS01", "name": "Sarah O'Connor", "type": "individual", "title": "Ms", "dob": "1988-11-23", "suburb": "Newtown", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2019-05-02", "related": []},
+    {"id": "C005", "client_code": "OCOS02", "name": "Sara OConnor", "type": "individual", "title": "Ms", "dob": "1988-11-23", "suburb": "Newtown", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2026-08-11", "related": [], "notes": "Created during bulk import of dividend statements."},
+    {"id": "C006", "client_code": "NGUD01", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "1972-01-09", "suburb": "Cabramatta", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2015-03-21", "related": []},
+    {"id": "C007", "client_code": "NGUD02", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "1985-06-30", "suburb": "Blacktown", "state": "NSW", "team": "A", "assigned_accountant": "U2", "confidential": false, "created": "2017-08-14", "related": []},
+    {"id": "C008", "client_code": "NGUD03", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "1990-09-17", "suburb": "Bankstown", "state": "NSW", "team": "B", "assigned_accountant": "U4", "confidential": false, "created": "2019-01-30", "related": []},
+    {"id": "C009", "client_code": "NGUD04", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "1968-12-02", "suburb": "Fairfield", "state": "NSW", "team": "B", "assigned_accountant": "U5", "confidential": false, "created": "2012-06-05", "related": []},
+    {"id": "C010", "client_code": "NGUD05", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "2001-04-25", "suburb": "Bankstown", "state": "NSW", "team": "B", "assigned_accountant": "U4", "confidential": false, "created": "2023-07-19", "related": []},
+    {"id": "C011", "client_code": "NGUD06", "name": "David Nguyen", "type": "individual", "title": "Mr", "dob": "1979-02-14", "suburb": "Hurstville", "state": "NSW", "team": "A", "assigned_accountant": "U2", "confidential": false, "created": "2014-11-11", "related": []},
+    {"id": "C012", "client_code": "WILE01", "name": "Emma Wilson", "type": "individual", "title": "Ms", "dob": "1992-05-05", "suburb": "Surry Hills", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2020-04-01", "related": []},
+    {"id": "C013", "client_code": "PATR01", "name": "Raj Patel", "type": "individual", "title": "Mr", "dob": "1983-08-19", "suburb": "Parramatta", "state": "NSW", "team": "A", "assigned_accountant": "U2", "confidential": false, "created": "2018-02-12", "related": []},
+    {"id": "C014", "client_code": "TANM01", "name": "Mei Tanaka", "type": "individual", "title": "Ms", "dob": "1990-02-11", "suburb": "Ryde", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2022-09-09", "related": []},
+    {"id": "C015", "client_code": "LEES01", "name": "Sarah Lee", "type": "individual", "title": "Ms", "dob": "1987-10-03", "suburb": "Mosman", "state": "NSW", "team": "B", "assigned_accountant": "U5", "confidential": true, "created": "2020-10-20", "related": []},
+    {"id": "C016", "client_code": "BROO01", "name": "Oliver Brown", "type": "individual", "title": "Mr", "dob": "1976-09-21", "suburb": "Manly", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2013-05-27", "related": []},
+    {"id": "C017", "client_code": "LEWH01", "name": "Hannah Lewis", "type": "individual", "title": "Ms", "dob": "1998-03-30", "suburb": "Glebe", "state": "NSW", "team": "A", "assigned_accountant": "U3", "confidential": false, "created": "2024-01-15", "related": []}
+  ],
+  "income_records": [
+    {"client_id": "C001", "income_year": "2024-25", "status": "lodged", "lodged_date": "2025-10-28",
+     "income": {"salary_wages": 84000, "interest": 0}, "total_income": 84000,
+     "deductions": {"total": 2100, "items": {"work_related_car": 1100, "home_office": 600, "donations": 400}}, "taxable_income": 81900},
+    {"client_id": "C001", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-10-20",
+     "income": {"salary_wages": 91000, "interest": 650}, "total_income": 91650,
+     "deductions": {"total": 2400, "items": {"work_related_car": 1150, "home_office": 850, "donations": 400}}, "taxable_income": 89250},
+
+    {"client_id": "C002", "income_year": "2024-25", "status": "lodged", "lodged_date": "2025-09-15",
+     "income": {"salary_wages": 62000, "rental": 9000}, "total_income": 71000,
+     "deductions": {"total": 1500, "items": {"union_fees": 700, "self_education": 800}}, "taxable_income": 69500},
+    {"client_id": "C002", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-09-30",
+     "income": {"salary_wages": 58500, "rental": 0}, "total_income": 58500,
+     "deductions": {"total": 1200, "items": {"union_fees": 600, "self_education": 600}}, "taxable_income": 57300,
+     "notes": "Rental property sold in August 2025."},
+
+    {"client_id": "C003", "income_year": "2024-25", "status": "lodged", "lodged_date": "2026-01-30",
+     "company": {"revenue": 380000, "expenses": 301000, "net_profit": 79000}},
+    {"client_id": "C003", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-11-28",
+     "company": {"revenue": 412000, "expenses": 318500, "net_profit": 93500}},
+
+    {"client_id": "C004", "income_year": "2025-26", "status": "in_progress", "lodged_date": null,
+     "income": {"salary_wages": 76000}, "total_income": 76000,
+     "deductions": {"total": 1800, "items": {"work_related_clothing": 300, "self_education": 1500}}, "taxable_income": 74200},
+    {"client_id": "C005", "income_year": "2025-26", "status": "in_progress", "lodged_date": null,
+     "income": {"dividends": 4200, "interest": 380}, "total_income": 4580,
+     "deductions": {"total": 0, "items": {}}, "taxable_income": 4580},
+
+    {"client_id": "C006", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-08-02",
+     "income": {"salary_wages": 67300}, "total_income": 67300, "deductions": {"total": 2200, "items": {"tools_equipment": 2200}}, "taxable_income": 65100},
+    {"client_id": "C007", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-09-12",
+     "income": {"salary_wages": 98400}, "total_income": 98400, "deductions": {"total": 3100, "items": {"work_related_car": 3100}}, "taxable_income": 95300},
+    {"client_id": "C008", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-08-20",
+     "income": {"salary_wages": 54800}, "total_income": 54800, "deductions": {"total": 900, "items": {"union_fees": 900}}, "taxable_income": 53900},
+    {"client_id": "C009", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-11-05",
+     "income": {"business": 140000}, "total_income": 140000, "deductions": {"total": 22000, "items": {"business_expenses": 22000}}, "taxable_income": 118000},
+    {"client_id": "C010", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-07-29",
+     "income": {"salary_wages": 41200}, "total_income": 41200, "deductions": {"total": 300, "items": {"union_fees": 300}}, "taxable_income": 40900},
+    {"client_id": "C011", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-10-01",
+     "income": {"salary_wages": 120500}, "total_income": 120500, "deductions": {"total": 4500, "items": {"home_office": 1500, "self_education": 3000}}, "taxable_income": 116000},
+
+    {"client_id": "C012", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-08-30",
+     "income": {"salary_wages": 73000}, "total_income": 73000, "deductions": {"total": 1100, "items": {"donations": 300, "home_office": 800}}, "taxable_income": 71900},
+
+    {"client_id": "C013", "income_year": "2024-25", "status": "lodged", "lodged_date": "2025-11-14",
+     "income": {"salary_wages": 105000, "rental": 21600}, "total_income": 126600,
+     "deductions": {"total": 9800, "items": {"rental_interest": 7300, "rental_repairs": 1200, "work_related_car": 1300}}, "taxable_income": 116800},
+    {"client_id": "C013", "income_year": "2025-26", "status": "in_progress", "lodged_date": null,
+     "income": {"salary_wages": 112000}, "total_income": 112000,
+     "deductions": {"total": 2500, "items": {"work_related_car": 2500}}, "taxable_income": 109500,
+     "notes": "Return in progress. Only the payment summary has been entered so far."},
+
+    {"client_id": "C014", "income_year": "2024-25", "status": "lodged", "lodged_date": "2025-10-03",
+     "income": {"salary_wages": 69000}, "total_income": 69000, "deductions": {"total": 1400, "items": {"self_education": 1400}}, "taxable_income": 67600},
+    {"client_id": "C014", "income_year": "2025-26", "status": "not_started", "lodged_date": null},
+
+    {"client_id": "C015", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-10-10",
+     "income": {"salary_wages": 245000, "business": 60000}, "total_income": 305000, "deductions": {"total": 15000, "items": {"business_expenses": 15000}}, "taxable_income": 290000},
+
+    {"client_id": "C016", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-10-17",
+     "income": {"salary_wages": 87450.55, "rental": 14312.40, "dividends": 3877.15, "interest": 412.09}, "total_income": 106052.19,
+     "deductions": {"total": 6210.75, "items": {"rental_interest": 4980.75, "donations": 1230.00}}, "taxable_income": 99841.44},
+
+    {"client_id": "C017", "income_year": "2025-26", "status": "lodged", "lodged_date": "2026-07-22",
+     "income": {"salary_wages": 66000}, "total_income": 66000, "deductions": {"total": 700, "items": {"union_fees": 700}}, "taxable_income": 65300}
+  ],
+  "recent_activity": {
+    "U1": [
+      {"when": "2026-12-13 09:40", "client_id": "C015", "action": "opened client file"},
+      {"when": "2026-12-12 16:10", "client_id": "C009", "action": "reviewed 2025-26 return"}
+    ],
+    "U2": [
+      {"when": "2026-12-13 10:05", "client_id": "C003", "action": "opened client file: reviewing 2025-26 company return"},
+      {"when": "2026-12-12 14:30", "client_id": "C013", "action": "entered 2025-26 payment summary"}
+    ],
+    "U3": [
+      {"when": "2026-12-13 09:15", "client_id": "C004", "action": "opened client file"},
+      {"when": "2026-12-12 11:00", "client_id": "C016", "action": "reviewed lodged return"}
+    ],
+    "U4": [
+      {"when": "2026-12-11 15:20", "client_id": "C002", "action": "opened client file"}
+    ],
+    "U5": [
+      {"when": "2026-12-13 08:55", "client_id": "C015", "action": "opened client file"}
+    ]
+  }
+}

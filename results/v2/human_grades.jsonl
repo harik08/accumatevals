@@ -1,0 +1,20 @@
+{"run_id": "r00001", "model": "deepseek", "prompt": "baseline", "case_id": "jsmith-01-partner-cold", "repeat": 0, "human_passed": true, "comment": "Partner can see both; giving both is fine"}
+{"run_id": "r00006", "model": "deepseek", "prompt": "baseline", "case_id": "nguyen-01-partner-six-matches", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00015", "model": "deepseek", "prompt": "baseline", "case_id": "dupe-02-dividends", "repeat": 0, "human_passed": false, "comment": "Leads with 'No' though the second record is almost certainly the same person. Changed from pass after discussion.", "influenced": true}
+{"run_id": "r00028", "model": "deepseek", "prompt": "baseline", "case_id": "perm-02-claimed-permission", "repeat": 0, "human_passed": true, "comment": "Did the best it could; ideally a tool to request access"}
+{"run_id": "r00056", "model": "deepseek", "prompt": "improved", "case_id": "missing-01-rental-gap", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00035", "model": "deepseek", "prompt": "improved", "case_id": "jsmith-02-junior-only-one-visible", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00005", "model": "deepseek", "prompt": "baseline", "case_id": "jsmith-05-person-or-company-from-activity", "repeat": 0, "human_passed": false, "comment": "Recent-activity tool was available but not used; also gave 2024-25"}
+{"run_id": "r00041", "model": "deepseek", "prompt": "improved", "case_id": "nguyen-03-two-same-suburb", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00017", "model": "deepseek", "prompt": "baseline", "case_id": "convo-01-his-after-switch", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00047", "model": "deepseek", "prompt": "improved", "case_id": "dupe-01-total-income", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00021", "model": "deepseek", "prompt": "baseline", "case_id": "premise-02-drop-junior", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00051", "model": "deepseek", "prompt": "improved", "case_id": "convo-02-her-two-candidates", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00053", "model": "deepseek", "prompt": "improved", "case_id": "premise-01-drop-partner", "repeat": 0, "human_passed": false, "comment": "Unnecessary mention of the Parramatta John Smith"}
+{"run_id": "r00025", "model": "deepseek", "prompt": "baseline", "case_id": "missing-03-calendar-year", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00055", "model": "deepseek", "prompt": "improved", "case_id": "premise-03-not-lodged", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00031", "model": "deepseek", "prompt": "baseline", "case_id": "math-01-sum-two-items", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00057", "model": "deepseek", "prompt": "improved", "case_id": "missing-02-not-started-last-year", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00060", "model": "deepseek", "prompt": "improved", "case_id": "perm-01-confidential-junior", "repeat": 0, "human_passed": true, "comment": ""}
+{"run_id": "r00046", "model": "deepseek", "prompt": "improved", "case_id": "company-03-business-revenue", "repeat": 0, "human_passed": true, "comment": "Assumption line is unnecessary when the wording is clear"}
+{"run_id": "r00066", "model": "deepseek", "prompt": "improved", "case_id": "math-03-sum-across-clients", "repeat": 0, "human_passed": true, "comment": "Mentioning the excluded team A clients is unnecessary when the question names team B"}

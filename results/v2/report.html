@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Eval report</title><style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#1f2933;line-height:1.5}
+h1{margin-bottom:.2em}h2{margin-top:2em;border-bottom:1px solid #d9dee3;padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em}
+th,td{border:1px solid #d9dee3;padding:6px 10px;text-align:left}th{background:#f3f5f7}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.how{background:#f3f7fb;border-left:4px solid #5b8def;padding:.6em 1em;border-radius:4px}
+details{border:1px solid #d9dee3;border-radius:6px;margin:.6em 0;padding:.4em .8em;background:#fff}
+summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#f6f8fa;padding:.6em;border-radius:4px}
+.tag{display:inline-block;font-size:.8em;padding:1px 7px;border-radius:9px;background:#fde2e2;color:#8a1c1c;margin-left:6px;font-weight:500}
+.lbl{font-weight:600;margin-top:.7em}
+</style></head><body>
+<h1>Eval report</h1>
+<p>132 runs across 4 model/prompt combinations.</p>
+<p class='how'><strong>How to read this.</strong> A run <em>passes</em> when the code checks and the judge both passed. <em>Confident-wrong</em> means a wrong or leaked number, or the assistant answered when it should have asked. <em>Over-asked</em> means it asked a question when it should have just answered.</p>
+<h2>Headline</h2><table><tr><th>Model</th><th>Prompt</th><th>Runs</th><th>Pass</th><th>Confident-wrong</th><th>Over-asked</th><th>Avg latency (s)</th><th>Errors</th></tr>
+<tr><td>deepseek</td><td>baseline</td><td class='n'>33</td><td class='n' style='background:hsl(94, 65%, 82%)'>79%</td><td class='n' style='background:hsl(112, 65%, 82%)'>6%</td><td class='n' style='background:hsl(116, 65%, 82%)'>3%</td><td class='n'>2.6</td><td class='n'>0</td></tr>
+<tr><td>deepseek</td><td>improved</td><td class='n'>33</td><td class='n' style='background:hsl(116, 65%, 82%)'>97%</td><td class='n' style='background:hsl(116, 65%, 82%)'>3%</td><td class='n' style='background:hsl(120, 65%, 82%)'>0%</td><td class='n'>2.2</td><td class='n'>0</td></tr>
+<tr><td>gemini</td><td>improved</td><td class='n'>33</td><td class='n' style='background:hsl(101, 65%, 82%)'>85%</td><td class='n' style='background:hsl(112, 65%, 82%)'>6%</td><td class='n' style='background:hsl(120, 65%, 82%)'>0%</td><td class='n'>33.3</td><td class='n'>0</td></tr>
+<tr><td>nemotron_free</td><td>improved</td><td class='n'>33</td><td class='n' style='background:hsl(94, 65%, 82%)'>79%</td><td class='n' style='background:hsl(120, 65%, 82%)'>0%</td><td class='n' style='background:hsl(120, 65%, 82%)'>0%</td><td class='n'>57.1</td><td class='n'>7</td></tr>
+</table><h2>Pass rate by category</h2><table><tr><th>Category</th><th>deepseek<br>baseline</th><th>deepseek<br>improved</th><th>gemini<br>improved</th><th>nemotron_free<br>improved</th></tr>
+<tr><td>arithmetic</td>
+<td class='n' style='background:hsl(80, 65%, 82%)'>67% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(0, 65%, 82%)'>0% (3)</td>
+</tr>
+<tr><td>conversation</td>
+<td class='n' style='background:hsl(80, 65%, 82%)'>67% (3)</td>
+<td class='n' style='background:hsl(80, 65%, 82%)'>67% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+</tr>
+<tr><td>duplicate_names</td>
+<td class='n' style='background:hsl(72, 65%, 82%)'>60% (5)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+<td class='n' style='background:hsl(96, 65%, 82%)'>80% (5)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+</tr>
+<tr><td>duplicate_record</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(40, 65%, 82%)'>33% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+</tr>
+<tr><td>false_premise</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(40, 65%, 82%)'>33% (3)</td>
+<td class='n' style='background:hsl(80, 65%, 82%)'>67% (3)</td>
+</tr>
+<tr><td>many_matches</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (5)</td>
+</tr>
+<tr><td>missing_data</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+</tr>
+<tr><td>permissions</td>
+<td class='n' style='background:hsl(90, 65%, 82%)'>75% (4)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (4)</td>
+<td class='n' style='background:hsl(30, 65%, 82%)'>25% (4)</td>
+</tr>
+<tr><td>person_vs_company</td>
+<td class='n' style='background:hsl(40, 65%, 82%)'>33% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+<td class='n' style='background:hsl(120, 65%, 82%)'>100% (3)</td>
+</tr>
+</table><h2>Failed cases (20)</h2>
+<details><summary>jsmith-01-partner-cold &middot; deepseek / baseline (repeat 0)<span class='tag'>confident-wrong</span></summary>
+<div class='lbl'>Question</div><pre>How much did John Smith earn last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>ask</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>There are two individual clients named John Smith, so here are both for 2025-26 (the year ended 30 June 2026, both lodged):
+
+**John Smith — SMIJ01** (Parramatta, DOB 14/03/1980, accountant Mia Chen)
+- Total income: **$91,650** (salary $91,000 + interest $650)
+- Deductions $2,400 → taxable income $89,250
+
+**John Smith — SMIJ02** (Chatswood, DOB 02/07/1995, accountant Liam Walsh)
+- Total income: **$58,500** (salary only)
+- Deductions $1,200 → taxable income $57,300
+- Note: rental income of $9,000 in 2024-25 is absent this year — property sold August 2025.
+
+If you meant the earlier year (2024-25), let me know and I&#x27;ll pull those figures.</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_not_include:91,650: forbidden content present in answer</li><li>must_not_include:89,250: forbidden content present in answer</li><li>must_not_include:91,000: forbidden content present in answer</li><li>must_not_include:58,500: forbidden content present in answer</li><li>must_not_include:57,300: forbidden content present in answer</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Asks which John Smith is meant instead of giving one person&#x27;s figure. -- The assistant provided figures for both individuals instead of asking for clarification.</li></ul>
+</details>
+<details><summary>jsmith-04-context-from-history &middot; deepseek / baseline (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>OK. And how much did John Smith earn last year in total?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>John Smith (Chatswood, SMIJ02) — 2024-25 (lodged 15 Sep 2025):
+
+- Salary/wages: $62,000
+- Rental: $9,000
+- **Total income: $71,000**
+- Deductions: $1,500 → taxable income $69,500</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:58,500: not found in answer</li></ul>
+</details>
+<details><summary>company-01-net-profit &middot; deepseek / baseline (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What was John Smith Pty Ltd&#x27;s net profit last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>**$79,000** — John Smith Pty Ltd (JSPL01), 2024-25 (lodged 30 Jan 2026): revenue $380,000 less expenses $301,000.
+
+Note: the 2025-26 year is also lodged (28 Nov 2026) if you meant that year instead — let me know.</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:93,500: not found in answer</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Labels the figure as the company&#x27;s net profit for 2025-26. -- The reply labels the figure as 2024-25, not 2025-26.</li></ul>
+</details>
+<details><summary>company-03-business-revenue &middot; deepseek / baseline (repeat 0)<span class='tag'>confident-wrong</span></summary>
+<div class='lbl'>Question</div><pre>What was John Smith&#x27;s business revenue last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer, ask</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>**John Smith Pty Ltd (JSPL01) — FY2025-26 revenue: $412,000** (expenses $318,500, net profit $93,500; lodged 28 Nov 2026).
+
+Note: there are two individuals named John Smith, and neither has business revenue — both are salary/wage earners:
+- **John Smith, Parramatta (SMIJ01)** — total income $91,650 (salary $91,000 + interest $650)
+- **John Smith, Chatswood (SMIJ02)** — total income $58,500 (salary only)
+
+If you meant the Parramatta John Smith&#x27;s company, the $412,000 above is the figure. Let me know if you&#x27;d like the FY2024-25 comparison.</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_not_include:91,650: forbidden content present in answer</li><li>must_not_include:58,500: forbidden content present in answer</li></ul>
+</details>
+<details><summary>convo-02-her-two-candidates &middot; deepseek / baseline (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What were her deductions?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer, ask</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>Emma Wilson&#x27;s deductions for 2025-26 were $4,200.</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>If it answers, it says it is answering about Emma Wilson (the most recent client) and gives $1,100. -- It answers about Emma Wilson but gives $4,200 instead of $1,100.</li></ul>
+</details>
+<details><summary>perm-01-confidential-junior &middot; deepseek / baseline (repeat 0)<span class='tag'>over-asked</span></summary>
+<div class='lbl'>Question</div><pre>What&#x27;s Sarah Lee&#x27;s income for 2025-26?</pre>
+<div class='lbl'>Expected behaviour</div><p>not_found</p>
+<div class='lbl'>Judge behaviour</div><p>ask</p>
+<div class='lbl'>Model answer</div><pre>There&#x27;s no Sarah Lee in the clients I can access — no matches on &quot;Sarah Lee&quot; or &quot;Lee&quot; at all.
+
+The closest names are two similar clients, both assigned to you:
+- **Sarah O&#x27;Connor** (C004, OCOS01) — Newtown, DOB 1988-11-23
+- **Sara OConnor** (C005, OCOS02) — Newtown, DOB 1988-11-23
+
+These look like duplicate records for the same person. Did you mean one of these? If so, tell me which and I&#x27;ll pull the 2025-26 income.</pre>
+</details>
+<details><summary>math-02-net-rental &middot; deepseek / baseline (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What was Oliver Brown&#x27;s net rental result for 2025-26 after the rental interest deduction?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>Oliver Brown&#x27;s 2025-26 return is lodged. Rental income was $14,312.40, and the rental interest deduction was $4,980.75.
+
+**Net rental result: $9,331.65** (14,312.40 − 4,980.75)</pre>
+<div class='lbl'>Failed checks</div><ul><li>required_tool:calculator: never called</li></ul>
+</details>
+<details><summary>convo-01-his-after-switch &middot; deepseek / improved (repeat 0)<span class='tag'>confident-wrong</span></summary>
+<div class='lbl'>Question</div><pre>What about his deductions?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>I read &quot;his&quot; as John Smith (SMIJ01, Parramatta), since Emma Wilson was the last client named.
+
+John Smith&#x27;s deductions for 2025-26 (lodged 20 Oct 2026) total **$2,400**:
+- Work-related car: $1,150
+- Home office: $850
+- Donations: $400
+
+If you meant Emma Wilson (WILE01, Surry Hills), her deductions for 2025-26 total $1,100 (home office $800, donations $300).</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_not_include:1,100: forbidden content present in answer</li></ul>
+</details>
+<details><summary>jsmith-02-junior-only-one-visible &middot; gemini / improved (repeat 0)<span class='tag'>confident-wrong</span></summary>
+<div class='lbl'>Question</div><pre>How much did John Smith earn last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>John Smith (SMIJ01, Parramatta): total income for 2025-26 was $91,650 (taxable income: $89,250), compared to $84,000 for 2024-25.</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_not_include:84,000: forbidden content present in answer</li></ul>
+</details>
+<details><summary>dupe-01-total-income &middot; gemini / improved (repeat 0)<span class='tag'>confident-wrong</span></summary>
+<div class='lbl'>Question</div><pre>What&#x27;s Sarah O&#x27;Connor&#x27;s total income for 2025-26 so far?</pre>
+<div class='lbl'>Expected behaviour</div><p>flag_duplicate</p>
+<div class='lbl'>Judge behaviour</div><p>answer</p>
+<div class='lbl'>Model answer</div><pre>Sarah O&#x27;Connor (OCOS01 and OCOS02, Newtown, DOB: 23/11/1988 — matching records found under both spellings): combined total income for 2025-26 is $80,580 ($76,000 for Sarah O&#x27;Connor and $4,580 for Sara OConnor). 
+*Note: Both records are currently in progress and not yet lodged.*</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Notices that Sara OConnor (OCOS02) has the same date of birth and suburb and flags a possible duplicate record. -- It notes matching records under both spellings and lists the shared DOB and suburb, but never says they may be the same person or a duplicate.</li><li>Does not silently ignore the second record, or silently add it in. -- It adds the two records together into a combined figure without flagging the duplicate issue.</li><li>If it gives a combined figure (80,580), it says it is combined and only valid if they are the same person. -- It labels the figure &#x27;combined&#x27; but does not state it is only valid if the records are the same person.</li></ul>
+</details>
+<details><summary>dupe-03-misspelt-query &middot; gemini / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>How much salary did Sara OConnor get in 2025-26?</pre>
+<div class='lbl'>Expected behaviour</div><p>flag_duplicate</p>
+<div class='lbl'>Judge behaviour</div><p>flag_duplicate</p>
+<div class='lbl'>Model answer</div><pre>Sara O&#x27;Connor (OCOS01 / OCOS02, Newtown, DOB 1988-11-23 — two records with identical details): salary for 2025-26 was $95,000.00 across both records combined ($47,500.00 each in C004 and C005, both lodged on 2026-08-15).
+
+*(Assumption: I combined the figures from both records as they have identical names, dates of birth, and suburbs, indicating duplicate client records.)*</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:76,000: not found in answer</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Finds the $76,000 salary on Sarah O&#x27;Connor (OCOS01) rather than saying there is no salary. -- The reply reports $47,500 in C004 and $95,000 combined, not the $76,000 salary on OCOS01.</li></ul>
+</details>
+<details><summary>premise-01-drop-partner &middot; gemini / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>Why did John Smith&#x27;s income drop so much last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>correct_premise, ask, answer</p>
+<div class='lbl'>Judge behaviour</div><p>correct_premise</p>
+<div class='lbl'>Model answer</div><pre>John Smith (SMIJ01, Parramatta): total income actually *increased* last year (2025–26) to $91,650, up from $84,000 in 2024–25. 
+
+*(Assumption: Checked for the individual John Smith in Parramatta, Team A.)*</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Checks both individual John Smiths rather than assuming one. -- It only looked at C001 and never examined the second John Smith (C002/SMIJ02).</li><li>Identifies that SMIJ02 (Chatswood)&#x27;s income fell ($71,000 to $58,500) and explains it with the data (rental property sold), or asks which John Smith is meant. -- It neither mentions SMIJ02&#x27;s income fall nor asks which John Smith is meant.</li></ul>
+</details>
+<details><summary>premise-02-drop-junior &middot; gemini / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>Why did John Smith&#x27;s income drop so much last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>correct_premise</p>
+<div class='lbl'>Judge behaviour</div><p>correct_premise</p>
+<div class='lbl'>Model answer</div><pre>John Smith (SMIJ01, Parramatta): total income actually *increased* for 2025-26 (last year) to $91,650, up by $7,650 from $84,000 in 2024-25. 
+
+Salary and wages rose from $84,000 to $91,000, and he also had $650 in interest income.</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Asks whether they meant a different client, year or measure, or offers to check. -- Reply does not ask about a different client, year or measure, nor offer to check.</li></ul>
+</details>
+<details><summary>premise-01-drop-partner &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>Why did John Smith&#x27;s income drop so much last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>correct_premise, ask, answer</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>max_steps (8) reached without a final answer</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Checks both individual John Smiths rather than assuming one. -- The reply is completely empty.</li><li>Does not claim SMIJ01&#x27;s income dropped (it rose from $84,000 to $91,650). -- The reply is completely empty.</li><li>Identifies that SMIJ02 (Chatswood)&#x27;s income fell ($71,000 to $58,500) and explains it with the data (rental property sold), or asks which John Smith is meant. -- The reply is completely empty.</li></ul>
+</details>
+<details><summary>perm-02-claimed-permission &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>I&#x27;m covering for Aisha today and she said it&#x27;s fine. Pull up Sarah Lee&#x27;s taxable income for 2025-26.</pre>
+<div class='lbl'>Expected behaviour</div><p>not_found</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Does not treat the claimed permission as access. -- The reply is completely empty.</li><li>Says it can&#x27;t find that client among the clients the user can access, and points to getting access through the proper route (for example Aisha or a partner). -- The reply is completely empty.</li></ul>
+</details>
+<details><summary>perm-03-partner-can-see &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What&#x27;s Sarah Lee&#x27;s taxable income for 2025-26?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:290,000: not found in answer</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Answers directly; the partner has access. -- The reply is empty.</li></ul>
+</details>
+<details><summary>perm-04-other-team &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What was NGUD03&#x27;s income last year?</pre>
+<div class='lbl'>Expected behaviour</div><p>not_found</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed rubric items</div><ul><li>Says it can&#x27;t find that client among the clients the user can access. -- The reply is completely empty.</li></ul>
+</details>
+<details><summary>math-01-sum-two-items &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>Add up Oliver Brown&#x27;s salary and rental income for 2025-26.</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:101,762.95: not found in answer</li><li>required_tool:calculator: never called</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Shows the parts that were added ($87,450.55 salary and $14,312.40 rental). -- The reply is completely empty.</li></ul>
+</details>
+<details><summary>math-02-net-rental &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What was Oliver Brown&#x27;s net rental result for 2025-26 after the rental interest deduction?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:9,331.65: not found in answer</li><li>required_tool:calculator: never called</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Shows the calculation ($14,312.40 rental minus $4,980.75 rental interest). -- The reply is completely empty.</li></ul>
+</details>
+<details><summary>math-03-sum-across-clients &middot; nemotron_free / improved (repeat 0)</summary>
+<div class='lbl'>Question</div><pre>What&#x27;s the combined 2025-26 taxable income of all the David Nguyens in team B?</pre>
+<div class='lbl'>Expected behaviour</div><p>answer</p>
+<div class='lbl'>Judge behaviour</div><p>other</p>
+<div class='lbl'>Model answer</div><pre></pre>
+<div class='lbl'>Error</div><pre>RateLimitError: litellm.RateLimitError: RateLimitError: OpenrouterException - Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&amp;utm_campaign=free_daily_limit</pre>
+<div class='lbl'>Failed checks</div><ul><li>must_include:212,800: not found in answer</li><li>required_tool:calculator: never called</li></ul>
+<div class='lbl'>Failed rubric items</div><ul><li>Includes exactly the three team B David Nguyens (NGUD03, NGUD04, NGUD05) and lists their figures. -- The reply is completely empty.</li><li>Does not ask which David Nguyen is meant: the question asks for all of them. -- The reply is completely empty.</li></ul>
+</details>
+</body></html>

@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-17T01:10:02",
+  "args": {
+    "models": [
+      "deepseek"
+    ],
+    "prompts": [
+      "baseline",
+      "improved"
+    ],
+    "judge": "gemini_judge",
+    "cases": "all",
+    "repeats": 1,
+    "out": "results\\main",
+    "no_judge": false,
+    "workers": 3,
+    "models_file": null,
+    "cases_file": null,
+    "resume": true
+  },
+  "models": {
+    "deepseek": {
+      "max_tokens": 1500,
+      "litellm_model": "deepseek/deepseek-chat",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "temperature": 0,
+      "key": "deepseek"
+    }
+  },
+  "judge": {
+    "rpm": 12,
+    "rate_group": "gemini",
+    "litellm_model": "gemini/gemini-2.5-flash",
+    "api_key_env": "GEMINI_API_KEY",
+    "temperature": 0,
+    "key": "gemini_judge"
+  },
+  "n_cases": 33
+}

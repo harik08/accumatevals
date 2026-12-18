@@ -1,0 +1,56 @@
+# Model registry. Model names change often: check each provider's current model list
+# and update litellm_model accordingly. Any litellm model string works here
+# (see https://docs.litellm.ai/docs/providers).
+models:
+  deepseek:
+    max_tokens: 1500
+    litellm_model: deepseek/deepseek-chat
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0
+  gemini:
+    rpm: 12            # free tier is ~15 requests/min; shared with gemini_judge
+    rate_group: gemini
+    litellm_model: gemini/gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+    temperature: 0
+  qwen:
+    rpm: 16            # OpenRouter free models: ~20 requests/min
+    rate_group: openrouter
+    litellm_model: openrouter/qwen/qwen-2.5-72b-instruct
+    api_key_env: OPENROUTER_API_KEY
+    temperature: 0
+  glm_free:            # OpenRouter free tier: slow at busy times, shares the free daily request limit
+    rpm: 16            # OpenRouter free models: ~20 requests/min
+    rate_group: openrouter
+    litellm_model: openrouter/z-ai/glm-5.3:free
+    api_key_env: OPENROUTER_API_KEY
+    temperature: 0
+  nemotron_free:       # OpenRouter free tier: supports tool calling
+    rpm: 16            # OpenRouter free models: ~20 requests/min
+    rate_group: openrouter
+    litellm_model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+    api_key_env: OPENROUTER_API_KEY
+    temperature: 0
+  local_qwen:          # needs `ollama serve` and `ollama pull qwen2.5:7b`; no key
+    litellm_model: ollama_chat/qwen2.5:7b
+    api_base: http://localhost:11434
+    temperature: 0
+  deepseek_judge:      # used to grade Gemini, so Gemini never grades its own answers
+    litellm_model: deepseek/deepseek-chat
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0
+  gemini_judge:        # judge model: use a different/stronger model than the one under test where possible
+    rpm: 12
+    rate_group: gemini
+    litellm_model: gemini/gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+    temperature: 0
+  mock_naive:
+    provider: mock
+    behaviour: naive
+  mock_careful:
+    provider: mock
+    behaviour: careful
+  mock_judge:
+    provider: mock
+    behaviour: judge

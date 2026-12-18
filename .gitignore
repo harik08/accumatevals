@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# local helpers, not part of the project
+quick_test.bat
+full_run.bat
+gemini_run.bat
+free_run.bat
+compare_models.bat
+results/2026*/
+results/**/.grade.py
+results/**/.grading_queue.json
